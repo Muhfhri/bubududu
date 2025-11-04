@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="valentine">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubu Dudu - Our Love Story 💕</title>
+    
+    <!-- DaisyUI & Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.24/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'script': ['Dancing Script', 'cursive'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Animation Libraries -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <meta name="description" content="Anniversary website celebrating 2 years of love between Ayang and Embul">
+    <meta name="theme-color" content="#f472b6">
+</head>
+<body class="min-h-screen">
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts fixed inset-0 pointer-events-none z-0">
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+    </div>
+
+    <!-- DaisyUI Navigation -->
+    <div class="navbar bg-base-100/90 backdrop-blur-lg fixed top-0 z-50 shadow-lg border-b border-pink-200">
+        <div class="navbar-start">
+            <div class="dropdown">
+                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+                    </svg>
+                </div>
+                <ul tabindex="0" class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow-lg bg-base-100 rounded-box w-52">
+                    <li><a href="#home" class="nav-link hover:bg-pink-100">🏠 Home</a></li>
+                    <li><a href="#celebration" class="nav-link hover:bg-pink-100">🎉 Anniversary</a></li>
+                    <li><a href="#timeline" class="nav-link hover:bg-pink-100">📖 Timeline</a></li>
+                    <li><a href="#gallery" class="nav-link hover:bg-pink-100">🖼️ Gallery</a></li>
+                    <li><a href="#places" class="nav-link hover:bg-pink-100">📍 Places</a></li>
+                </ul>
+            </div>
+            <a href="#home" class="btn btn-ghost text-xl font-script">
+                <span class="bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
+                    Bubu💕Dudu
+                </span>
+            </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1 gap-2">
+                <li><a href="#home" class="nav-link btn btn-ghost">🏠 Home</a></li>
+                <li><a href="#celebration" class="nav-link btn btn-ghost">🎉 Anniversary</a></li>
+                <li><a href="#timeline" class="nav-link btn btn-ghost">📖 Timeline</a></li>
+                <li><a href="#gallery" class="nav-link btn btn-ghost">🖼️ Gallery</a></li>
+                <li><a href="#places" class="nav-link btn btn-ghost">📍 Places</a></li>
+            </ul>
+        </div>
+        <div class="navbar-end">
+            <div class="indicator">
+                <span class="indicator-item badge badge-secondary animate-pulse">💕</span>
+                <div class="avatar">
+                    <div class="w-10 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">2</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero min-h-screen bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 relative overflow-hidden">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        
+        <div class="hero-content text-center relative z-10">
+            <div class="max-w-6xl" data-aos="fade-up" data-aos-duration="1000">
+                <!-- Hero Title -->
+                <h1 class="text-6xl md:text-8xl font-bold font-display mb-6">
+                    <span class="bg-gradient-to-r from-yellow-300 via-pink-300 to-purple-300 bg-clip-text text-transparent drop-shadow-lg animate-pulse">
+                        Bubu
+                    </span>
+                    <span class="text-white mx-4 animate-bounce">💕</span>
+                    <span class="bg-gradient-to-r from-purple-300 via-pink-300 to-yellow-300 bg-clip-text text-transparent drop-shadow-lg animate-pulse">
+                        Dudu
+                    </span>
+                </h1>
+                
+                <!-- Hero Subtitle -->
+                <p class="text-xl md:text-3xl font-script text-white/90 mb-8 drop-shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    Perjalanan Cinta Ayang & Embul
+                </p>
+                
+                <!-- Quote Card -->
+                <div class="card bg-base-100/20 backdrop-blur-lg shadow-2xl max-w-4xl mx-auto mb-8 border border-white/20" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-body">
+                        <div class="text-4xl mb-4 animate-bounce">💝</div>
+                        <blockquote class="text-lg md:text-xl font-light italic text-white/95 leading-relaxed">
+                            "Dari pertemuan pertama di PMR sampai sore indah 15 November 2023, kisah cinta kita mulai tertulis. 
+                            Bubu Dudu jadi saksi bisu kebahagiaan kita, Embul ✨"
+                        </blockquote>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hero-cta" data-aos="fade-up" data-aos-delay="600">
+                    <a href="#celebration" class="btn btn-primary btn-lg glass shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105">
+                        <span class="emoji-hint clickable-emoji">💕</span>
+                        Lihat Cerita Kita
+                        <span class="emoji-hint clickable-emoji">✨</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center" data-aos="fade-up" data-aos-delay="800">
+            <div class="animate-bounce mb-2">
+                <svg class="w-6 h-6 text-white/70 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+            <p class="text-white/70 text-sm font-light">
+                Scroll ke bawah untuk liat cerita lengkapnya ✨
+            </p>
+        </div>
+    </section>
+
+    <!-- Anniversary Celebration Section -->
+    <section id="celebration" class="py-20 bg-gradient-to-br from-pink-100 to-purple-200 relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="zoom-in">
+                <h2 class="text-5xl md:text-6xl font-bold font-display mb-6">
+                    <span class="emoji-hint clickable-emoji text-4xl">🎉</span>
+                    <span class="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                        Yeayy! Anniversary ke-2 kita!
+                    </span>
+                    <span class="emoji-hint clickable-emoji text-4xl">🎉</span>
+                </h2>
+                <p class="text-2xl md:text-3xl font-script text-purple-800 mb-8">
+                    15 November 2025 - Hari Spesial Kita
+                </p>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div class="card bg-gradient-to-br from-pink-400 to-rose-500 text-white shadow-xl" data-aos="flip-up" data-aos-delay="100">
+                    <div class="card-body text-center">
+                        <div class="text-4xl font-bold mb-2">2</div>
+                        <p class="text-sm opacity-90">Tahun</p>
+                        <p class="text-xs mt-2">Bersama Ayang & Embul</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-gradient-to-br from-purple-400 to-indigo-500 text-white shadow-xl" data-aos="flip-up" data-aos-delay="200">
+                    <div class="card-body text-center">
+                        <div class="text-4xl font-bold mb-2">730</div>
+                        <p class="text-sm opacity-90">Hari</p>
+                        <p class="text-xs mt-2">Penuh Kebahagiaan</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-gradient-to-br from-indigo-400 to-blue-500 text-white shadow-xl" data-aos="flip-up" data-aos-delay="300">
+                    <div class="card-body text-center">
+                        <div class="text-4xl font-bold mb-2">∞</div>
+                        <p class="text-sm opacity-90">Infinity</p>
+                        <p class="text-xs mt-2">Cinta Tanpa Batas</p>
+                    </div>
+                </div>
+                
+                <div class="card bg-gradient-to-br from-pink-500 to-red-500 text-white shadow-xl" data-aos="flip-up" data-aos-delay="400">
+                    <div class="card-body text-center">
+                        <div class="text-4xl font-bold mb-2">💕</div>
+                        <p class="text-sm opacity-90">Forever</p>
+                        <p class="text-xs mt-2">Selamanya Bersama</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Anniversary Message -->
+            <div class="card bg-base-100/80 backdrop-blur-lg shadow-2xl max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="500">
+                <div class="card-body text-center">
+                    <h3 class="text-3xl font-bold font-display text-pink-600 mb-4">
+                        Hari Ini, 15 November 2025! 🥳
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                        Dua tahun udah kita laluin bareng, Embul! Dari ketemu pertama di PMR sampai sekarang, 
+                        setiap harinya bener-bener berkah banget. Happy Anniversary ke-2 sayang! 
+                        Ayang sayang banget sama Embul! 💖✨
+                    </p>
+                    <div class="flex justify-center gap-4 text-2xl">
+                        <span class="emoji-hint clickable-emoji">💝</span>
+                        <span class="emoji-hint clickable-emoji">🎂</span>
+                        <span class="emoji-hint clickable-emoji">🌹</span>
+                        <span class="emoji-hint clickable-emoji">💍</span>
+                        <span class="emoji-hint clickable-emoji">🎊</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-gradient-to-br from-purple-100 to-pink-200">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="zoom-in">
+                <h2 class="text-5xl md:text-6xl font-bold font-display mb-6">
+                    <span class="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        Timeline Cinta Kita
+                    </span>
+                </h2>
+                <p class="text-xl text-purple-800">Momen-momen berharga dalam perjalanan cinta kita 💕</p>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item flex flex-col md:flex-row items-center mb-12" data-aos="fade-right">
+                    <div class="flex-1 md:text-right md:pr-8 mb-4 md:mb-0">
+                        <div class="card bg-base-100 shadow-xl">
+                            <div class="card-body">
+                                <h3 class="card-title text-pink-600">Pertemuan Pertama di PMR 💫</h3>
+                                <p>Waktu pertama kali kami bertemu saat ekstrakulikuler PMR di sekolah. Embul udah bisa bikin hati Ayang jatuh dari awal. Dia begitu cantik dan anggun, beda banget sama semua cewek yang pernah Ayang temui. Dari situ Ayang terus berusaha demi dapetin hati Embul.</p>
+                                <div class="card-actions justify-end">
+                                    <div class="badge badge-primary">First Meeting</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-marker bg-pink-500 w-4 h-4 rounded-full border-4 border-white shadow-lg"></div>
+                    <div class="flex-1 md:pl-8"></div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item flex flex-col md:flex-row items-center mb-12" data-aos="fade-left">
+                    <div class="flex-1 md:pr-8"></div>
+                    <div class="timeline-marker bg-purple-500 w-4 h-4 rounded-full border-4 border-white shadow-lg"></div>
+                    <div class="flex-1 md:pl-8 mb-4 md:mb-0">
+                        <div class="card bg-base-100 shadow-xl">
+                            <div class="card-body">
+                                <h3 class="card-title text-purple-600">Perjuangan Mendapatkan Hati 💪</h3>
+                                <p>Ayang terus berusaha keras buat dapetin perhatian dan hati Embul. Walau banyak tantangan dan rintangan, Ayang nggak pernah nyerah. Setiap hari berusaha jadi yang terbaik buat Embul.</p>
+                                <div class="card-actions justify-end">
+                                    <div class="badge badge-secondary">The Struggle</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item flex flex-col md:flex-row items-center mb-12" data-aos="fade-right">
+                    <div class="flex-1 md:text-right md:pr-8 mb-4 md:mb-0">
+                        <div class="card bg-base-100 shadow-xl">
+                            <div class="card-body">
+                                <h3 class="card-title text-red-600">15 November 2023 - Hari Bersejarah! 💖</h3>
+                                <p>Sore hari yang nggak akan pernah Ayang lupain! Tanggal 15 November 2023, Ayang akhirnya nekat nyatain perasaan ke Embul. Dan Alhamdulillah, Embul nerima Ayang jadi pacarnya! Bahagia banget rasanya, apalagi di kondisi Ayang yang lagi banyak masalah. Bersyukur banget punya Embul 💕</p>
+                                <div class="card-actions justify-end">
+                                    <div class="badge badge-accent">Declaration Day</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-marker bg-red-500 w-6 h-6 rounded-full border-4 border-white shadow-lg animate-pulse"></div>
+                    <div class="flex-1 md:pl-8"></div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item flex flex-col md:flex-row items-center" data-aos="fade-left">
+                    <div class="flex-1 md:pr-8"></div>
+                    <div class="timeline-marker bg-pink-500 w-4 h-4 rounded-full border-4 border-white shadow-lg"></div>
+                    <div class="flex-1 md:pl-8">
+                        <div class="card bg-base-100 shadow-xl">
+                            <div class="card-body">
+                                <h3 class="card-title text-pink-600">2 Tahun Kemudian - Masih Bahagia! 🥳</h3>
+                                <p>Dan sekarang, 2 tahun udah berlalu. Kita masih sama-sama bahagia, masih saling sayang, dan masih kompak kayak dulu. Thank you udah mau nerima Ayang apa adanya, Embul. I love you so much! 💕</p>
+                                <div class="card-actions justify-end">
+                                    <div class="badge badge-primary">Present Day</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gradient-to-br from-pink-200 to-purple-100">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="zoom-in">
+                <h2 class="text-5xl md:text-6xl font-bold font-display mb-6">
+                    <span class="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                        Gallery Kenangan
+                    </span>
+                </h2>
+                <p class="text-xl text-purple-800">Kumpulan momen indah kita berdua 📸✨</p>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Gallery Item 1 -->
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="100">
+                    <figure class="px-4 pt-4">
+                        <img src="dudu-bubu.gif" alt="Bubu Dudu Love" class="rounded-xl w-full h-48 object-cover">
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title text-pink-600">Bubu Dudu Couple 💕</h3>
+                        <p>Karakter favorit kita yang selalu bikin kita senyum!</p>
+                        <div class="card-actions justify-end">
+                            <div class="badge badge-outline">Favorite</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 2 -->
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="200">
+                    <figure class="px-4 pt-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-pink-300 to-purple-400 rounded-xl flex items-center justify-center">
+                            <span class="text-white text-4xl">📷</span>
+                        </div>
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title text-purple-600">Foto Kenangan 1 📸</h3>
+                        <p>Momen spesial yang akan selalu kita kenang bersama.</p>
+                        <div class="card-actions justify-end">
+                            <div class="badge badge-outline">Memory</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 3 -->
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="300">
+                    <figure class="px-4 pt-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-purple-300 to-pink-400 rounded-xl flex items-center justify-center">
+                            <span class="text-white text-4xl">🎉</span>
+                        </div>
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title text-indigo-600">Foto Kenangan 2 🎊</h3>
+                        <p>Setiap moment bersama adalah kenangan berharga.</p>
+                        <div class="card-actions justify-end">
+                            <div class="badge badge-outline">Special</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 4 -->
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="400">
+                    <figure class="px-4 pt-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-red-300 to-pink-400 rounded-xl flex items-center justify-center">
+                            <span class="text-white text-4xl">💝</span>
+                        </div>
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title text-red-600">Foto Kenangan 3 💖</h3>
+                        <p>Cinta kita terus tumbuh dari hari ke hari.</p>
+                        <div class="card-actions justify-end">
+                            <div class="badge badge-outline">Love</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 5 -->
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="500">
+                    <figure class="px-4 pt-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-blue-300 to-purple-400 rounded-xl flex items-center justify-center">
+                            <span class="text-white text-4xl">🌟</span>
+                        </div>
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title text-blue-600">Foto Kenangan 4 ✨</h3>
+                        <p>Bintang-bintang jadi saksi perjalanan cinta kita.</p>
+                        <div class="card-actions justify-end">
+                            <div class="badge badge-outline">Stars</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gallery Item 6 -->
+                <div class="card bg-base-100 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="600">
+                    <figure class="px-4 pt-4">
+                        <div class="w-full h-48 bg-gradient-to-br from-green-300 to-blue-400 rounded-xl flex items-center justify-center">
+                            <span class="text-white text-4xl">🌈</span>
+                        </div>
+                    </figure>
+                    <div class="card-body">
+                        <h3 class="card-title text-green-600">Foto Kenangan 5 🌈</h3>
+                        <p>Pelangi harapan untuk masa depan kita berdua.</p>
+                        <div class="card-actions justify-end">
+                            <div class="badge badge-outline">Future</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Places Section -->
+    <section id="places" class="py-20 bg-gradient-to-br from-purple-200 to-pink-100">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16" data-aos="zoom-in">
+                <h2 class="text-5xl md:text-6xl font-bold font-display mb-6">
+                    <span class="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                        Tempat Favorit Kita
+                    </span>
+                </h2>
+                <p class="text-xl text-purple-800">Lokasi-lokasi yang paling sering kita kunjungi dan punya kenangan indah 🗺️✨</p>
+            </div>
+            
+            <!-- Places Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Kampung Melayu -->
+                <div class="card bg-gradient-to-br from-emerald-400 to-teal-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="100">
+                    <div class="card-body text-center">
+                        <div class="text-4xl mb-4">📍</div>
+                        <h3 class="card-title justify-center text-xl font-bold mb-2">Kampung Melayu</h3>
+                        <p class="text-sm opacity-90 mb-4">
+                            Tempat transit favorit kita, selalu jadi meeting point yang spesial 🚇
+                        </p>
+                        <div class="card-actions justify-center">
+                            <div class="badge badge-outline border-white text-white">Most Visited</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Monumen Nasional -->
+                <div class="card bg-gradient-to-br from-yellow-400 to-orange-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="200">
+                    <div class="card-body text-center">
+                        <div class="text-4xl mb-4">🏛️</div>
+                        <h3 class="card-title justify-center text-xl font-bold mb-2">Monumen Nasional</h3>
+                        <p class="text-sm opacity-90 mb-4">
+                            Monas yang megah, tempat kita jalan-jalan dan foto-foto romantis 🏛️
+                        </p>
+                        <div class="card-actions justify-center">
+                            <div class="badge badge-outline border-white text-white">Photo Spot</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tebet Eco Park -->
+                <div class="card bg-gradient-to-br from-green-400 to-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="300">
+                    <div class="card-body text-center">
+                        <div class="text-4xl mb-4">🌳</div>
+                        <h3 class="card-title justify-center text-xl font-bold mb-2">Tebet Eco Park</h3>
+                        <p class="text-sm opacity-90 mb-4">
+                            Taman hijau yang asri, tempat kita santai dan quality time 🌳
+                        </p>
+                        <div class="card-actions justify-center">
+                            <div class="badge badge-outline border-white text-white">Nature Vibes</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BKT -->
+                <div class="card bg-gradient-to-br from-purple-400 to-indigo-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="400">
+                    <div class="card-body text-center">
+                        <div class="text-4xl mb-4">🏢</div>
+                        <h3 class="card-title justify-center text-xl font-bold mb-2">BKT</h3>
+                        <p class="text-sm opacity-90 mb-4">
+                            Blok M yang ramai, tempat kita hunting makanan dan belanja 🏢
+                        </p>
+                        <div class="card-actions justify-center">
+                            <div class="badge badge-outline border-white text-white">Food Hunt</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Senen -->
+                <div class="card bg-gradient-to-br from-blue-400 to-cyan-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="500">
+                    <div class="card-body text-center">
+                        <div class="text-4xl mb-4">🚂</div>
+                        <h3 class="card-title justify-center text-xl font-bold mb-2">Senen</h3>
+                        <p class="text-sm opacity-90 mb-4">
+                            Stasiun yang selalu ramai, tempat kita sering ketemu dan pergi bareng 🚂
+                        </p>
+                        <div class="card-actions justify-center">
+                            <div class="badge badge-outline border-white text-white">Transit Hub</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Special Memory Card -->
+                <div class="card bg-gradient-to-br from-pink-500 to-red-500 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" data-aos="flip-up" data-aos-delay="600">
+                    <div class="card-body text-center">
+                        <div class="text-4xl mb-4 animate-pulse">💕</div>
+                        <h3 class="card-title justify-center text-xl font-bold mb-2">& Many More</h3>
+                        <p class="text-sm opacity-90 mb-4">
+                            Masih banyak tempat lain yang kita kunjungi bersama dengan kenangan indah 💕
+                        </p>
+                        <div class="card-actions justify-center">
+                            <div class="badge badge-outline border-white text-white">Memories</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Places Summary -->
+            <div class="card bg-base-100/80 backdrop-blur-lg shadow-2xl max-w-4xl mx-auto" data-aos="fade-up" data-aos-delay="700">
+                <div class="card-body text-center">
+                    <h3 class="text-3xl font-bold font-display text-purple-600 mb-4">
+                        <span class="emoji-hint clickable-emoji">🗺️</span> 
+                        Jakarta Jadi Saksi Cinta Kita 
+                        <span class="emoji-hint clickable-emoji">💕</span>
+                    </h3>
+                    <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                        Dari Kampung Melayu sampai Monas, dari Tebet Eco Park sampai BKT, setiap sudut Jakarta punya cerita cinta kita. 
+                        Setiap tempat yang kita kunjungi bareng jadi spesial dan berkesan banget! 
+                    </p>
+                    <div class="flex justify-center gap-4 text-2xl">
+                        <span class="emoji-hint clickable-emoji">🚇</span>
+                        <span class="emoji-hint clickable-emoji">🏛️</span>
+                        <span class="emoji-hint clickable-emoji">🌳</span>
+                        <span class="emoji-hint clickable-emoji">🍔</span>
+                        <span class="emoji-hint clickable-emoji">🚂</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer footer-center p-10 bg-gradient-to-br from-pink-600 to-purple-700 text-white">
+        <aside>
+            <div class="text-4xl mb-4 font-script">
+                <span class="bg-gradient-to-r from-yellow-300 to-pink-300 bg-clip-text text-transparent">
+                    Bubu💕Dudu
+                </span>
+            </div>
+            <p class="font-bold text-lg">
+                Celebrating 2 Years of Love
+            </p>
+            <p class="text-sm opacity-80">
+                15 November 2023 - 15 November 2025
+            </p>
+            <p class="text-sm opacity-80">
+                Made with 💕 by Ayang for Embul
+            </p>
+        </aside>
+        
+        <!-- Emoji Playground -->
+        <div class="mt-8">
+            <p class="text-sm opacity-80 mb-4">Click the emojis! ✨</p>
+            <div class="flex justify-center gap-4 text-2xl">
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">💕</span>
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">💖</span>
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">🎉</span>
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">✨</span>
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">🌟</span>
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">💝</span>
+                <span class="emoji-hint clickable-emoji cursor-pointer hover:scale-125 transition-transform">🎊</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

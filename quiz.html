@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="valentine">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Cinta - Seberapa Ingat Kamu? 💕</title>
+    
+    <!-- DaisyUI & Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.24/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'script': ['Dancing Script', 'cursive'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Animation Libraries -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/src/css/icons.min.css" rel="stylesheet">
+    
+    <!-- Custom DaisyUI Styles -->
+    <link rel="stylesheet" href="style-daisyui.css">
+    
+    <meta name="description" content="Quiz romantis untuk test ingatan tentang perjalanan cinta Ayang dan Embul">
+    <meta name="theme-color" content="#f472b6">
+</head>
+<body class="min-h-screen bg-gradient-to-br from-pink-50 to-purple-100">
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts fixed inset-0 pointer-events-none z-0">
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+        <div class="heart animate-pulse"></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navbar bg-base-100/90 backdrop-blur-lg fixed top-0 z-50 shadow-lg border-b border-pink-200">
+        <div class="navbar-start">
+            <a href="index.html" class="btn btn-ghost text-xl font-script">
+                <span class="bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
+                    ← Back to Love Story
+                </span>
+            </a>
+        </div>
+        <div class="navbar-center">
+            <span class="text-2xl font-script bg-gradient-to-r from-pink-500 to-purple-600 bg-clip-text text-transparent">
+                Quiz Cinta 💕
+            </span>
+        </div>
+        <div class="navbar-end">
+            <div class="flex items-center gap-2">
+                <div class="badge badge-primary">
+                    Score: <span id="current-score">0</span>/9
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Container -->
+    <div class="pt-24 pb-12 px-4 relative z-10">
+        <div class="container mx-auto max-w-4xl">
+            <!-- Quiz Header -->
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl font-bold font-display mb-6">
+                    <span class="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                        Quiz Cinta Kita
+                    </span>
+                </h1>
+                <p class="text-xl text-purple-800 mb-8">
+                    Seberapa ingat Embul sama perjalanan cinta kita? Yuk test! 🥰
+                </p>
+                <div class="alert alert-info shadow-lg max-w-2xl mx-auto">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <div class="text-left">
+                        <h3 class="font-bold">Perhatian Embul Sayang!</h3>
+                        <div class="text-sm">Setiap jawaban salah akan mengurangi rasa sayang dan daya ingat kamu ke Ayang loh! 😱</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Love Meter -->
+            <div class="card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-aos="fade-up">
+                <div class="card-body text-center">
+                    <h3 class="text-2xl font-bold font-display text-pink-600 mb-4">
+                        <span class="emoji-hint clickable-emoji">💖</span> Love Meter <span class="emoji-hint clickable-emoji">💖</span>
+                    </h3>
+                    <div class="w-full bg-gray-200 rounded-full h-6 mb-4">
+                        <div id="love-meter" class="bg-gradient-to-r from-pink-500 to-red-500 h-6 rounded-full transition-all duration-1000 flex items-center justify-center text-white font-bold text-sm" style="width: 100%">
+                            100% Cinta Penuh ❤️
+                        </div>
+                    </div>
+                    <p id="love-status" class="text-lg font-semibold text-pink-600">
+                        Embul masih sayang banget sama Ayang! 💕
+                    </p>
+                </div>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="quiz-container">
+                <!-- Question 1 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="1" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">1</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Apakah dulu kamu langsung menerima Fachri sebagai pasanganmu?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-6 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="true" data-correct="false">
+                                <span class="text-2xl mr-3">✅</span>
+                                <div>
+                                    <div class="font-bold">Ya</div>
+                                    <div class="text-sm opacity-70">Langsung terima</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-6 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="false" data-correct="true">
+                                <span class="text-2xl mr-3">❌</span>
+                                <div>
+                                    <div class="font-bold">Tidak</div>
+                                    <div class="text-sm opacity-70">Ayang harus berjuang dulu</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="2" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">2</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Apakah kamu sangat mencintai pasanganmu?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-6 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="true" data-correct="true">
+                                <span class="text-2xl mr-3">💕</span>
+                                <div>
+                                    <div class="font-bold">Ya</div>
+                                    <div class="text-sm opacity-70">Sangat mencintai Ayang!</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-6 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="false" data-correct="false">
+                                <span class="text-2xl mr-3">💔</span>
+                                <div>
+                                    <div class="font-bold">Tidak</div>
+                                    <div class="text-sm opacity-70">Tidak mencintai</div>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="alert alert-warning mt-4 hidden" id="q2-warning">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.96-.833-2.73 0L3.084 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            <span><strong>Embul sayang!</strong> Jawaban ini kebangetan banget! Masa nggak cinta sama Ayang? 😭</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="3" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">3</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Tempat apakah yang kalian kunjungi pertama kali?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="tebet" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🌳</span>
+                                    <div class="font-bold">Tebet Eco Park</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="kota-tua" data-correct="true">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏛️</span>
+                                    <div class="font-bold">Kota Tua</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="smk" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏫</span>
+                                    <div class="font-bold">SMK Nurul Islam</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="gbk" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏟️</span>
+                                    <div class="font-bold">Gelora Bung Karno</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="kampung-melayu" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🚇</span>
+                                    <div class="font-bold">Kampung Melayu</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="banteng" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏞️</span>
+                                    <div class="font-bold">Lapangan Banteng</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="4" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">4</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Dimanakah Fachri menyatakan perasaan kepadamu?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="gbk-confession" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏟️</span>
+                                    <div class="font-bold">Gelora Bung Karno</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="kampung-confession" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🚇</span>
+                                    <div class="font-bold">Kampung Melayu</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="tebet-confession" data-correct="true">
+                                <div>
+                                    <span class="text-2xl block mb-2">🌳💕</span>
+                                    <div class="font-bold">Tebet Eco Park</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="smk-confession" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏫</span>
+                                    <div class="font-bold">SMKS Nurul Islam</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="banteng-confession" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏞️</span>
+                                    <div class="font-bold">Lapangan Banteng</div>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="alert alert-warning mt-4 hidden" id="q4-warning">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.96-.833-2.73 0L3.084 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            <span><strong>Waduh Embul!</strong> Tempat penyataan cinta kita aja lupa? Ini sih kebangetan! 💔</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="5" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">5</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Dimana tempat makanan favorit kita dari dulu sampai sekarang?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="bakso-pakdhe" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🍲</span>
+                                    <div class="font-bold">Bakso Pakdhe Gendut & Dayom</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="nasi-bebek" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🦆</span>
+                                    <div class="font-bold">Nasi Bebek Buaran</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="mie-gacoan" data-correct="true">
+                                <div>
+                                    <span class="text-2xl block mb-2">🍜</span>
+                                    <div class="font-bold">Mie Gacoan</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="pecel-lele" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🐟</span>
+                                    <div class="font-bold">Pecel Lele Kampung Melayu</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="ayam-geprek" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🍗</span>
+                                    <div class="font-bold">Ayam Geprek 77</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="6" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">6</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Apakah Ayang pernah sakit parah?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-6 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="true" data-correct="true">
+                                <span class="text-2xl mr-3">😷</span>
+                                <div>
+                                    <div class="font-bold">Ya</div>
+                                    <div class="text-sm opacity-70">Ayang pernah sakit parah</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-6 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="false" data-correct="false">
+                                <span class="text-2xl mr-3">💪</span>
+                                <div>
+                                    <div class="font-bold">Tidak</div>
+                                    <div class="text-sm opacity-70">Ayang selalu sehat</div>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="alert alert-warning mt-4 hidden" id="q6-warning">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.96-.833-2.73 0L3.084 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                            </svg>
+                            <span><strong>Embul lupa!</strong> Masa saat Ayang sakit parah kamu nggak ingat? Sedih banget! 😭</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="7" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">7</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Apa kelemahan Ayang saat naik bus?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="tired" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">😴</span>
+                                    <div class="font-bold">Capek</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="motion-sick" data-correct="true">
+                                <div>
+                                    <span class="text-2xl block mb-2">🤢</span>
+                                    <div class="font-bold">Mabuk Perjalanan</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="weak" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">😵</span>
+                                    <div class="font-bold">Lemas</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="no-embul" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">💔</span>
+                                    <div class="font-bold">Tidak Ada Embul</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="bad-bus" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🚌</span>
+                                    <div class="font-bold">Pake Bus Bhosox</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="8" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">8</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Rute TransJakarta favorit kita sampai sekarang?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="wrong-routes-2" data-correct="false">
+                                <span class="text-2xl mr-3">🚌</span>
+                                <div>
+                                    <div class="font-bold">11Q, 5M, 1P, 5, 14, 1</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="correct-routes" data-correct="true">
+                                <span class="text-2xl mr-3">🚌</span>
+                                <div>
+                                    <div class="font-bold">11Q, 5M, 5C, 5, 1, 1P, 14</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="wrong-routes-1" data-correct="false">
+                                <span class="text-2xl mr-3">🚌</span>
+                                <div>
+                                    <div class="font-bold">11Q, 5, 5C, 1, 14, 14B, 11</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-left justify-start hover:scale-105 transition-transform" 
+                                    data-answer="wrong-routes-3" data-correct="false">
+                                <span class="text-2xl mr-3">🚌</span>
+                                <div>
+                                    <div class="font-bold">11, 11Q, 5M, 5C, 5, 5F, 1, 1P, 1R, 14, 14B, 6</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="quiz-question card bg-base-100/80 backdrop-blur-lg shadow-2xl mb-8" data-question="9" data-aos="fade-up">
+                    <div class="card-body">
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center shadow-lg">
+                                    <span class="text-white font-bold text-lg">9</span>
+                                </div>
+                            </div>
+                            <div class="flex-1">
+                                <h2 class="text-xl md:text-2xl font-bold font-display text-purple-700 leading-tight">
+                                    Apa game favorit kita berdua yang paling lama dimainkan?
+                                </h2>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="free-fire" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🔫</span>
+                                    <div class="font-bold">Free Fire</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="papelo" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🎮</span>
+                                    <div class="font-bold">Papelo</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="minecraft" data-correct="true">
+                                <div>
+                                    <span class="text-2xl block mb-2">⛏️</span>
+                                    <div class="font-bold">Minecraft</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="mobile-legends" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🏹</span>
+                                    <div class="font-bold">Mobile Legends</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="genshin" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">⚔️</span>
+                                    <div class="font-bold">Genshin Impact</div>
+                                </div>
+                            </button>
+                            
+                            <button class="quiz-option btn btn-outline btn-lg h-auto p-4 text-center hover:scale-105 transition-transform" 
+                                    data-answer="bubu-dudu-game" data-correct="false">
+                                <div>
+                                    <span class="text-2xl block mb-2">🐻</span>
+                                    <div class="font-bold">Bubu Dudu Game</div>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="quiz-results" class="hidden">
+                <div class="card bg-base-100/80 backdrop-blur-lg shadow-2xl" data-aos="fade-up">
+                    <div class="card-body text-center">
+                        <div id="result-icon" class="text-8xl mb-4"></div>
+                        <h2 id="result-title" class="text-4xl font-bold font-display mb-4"></h2>
+                        <p id="result-message" class="text-xl mb-6"></p>
+                        <div class="flex justify-center">
+                            <a href="index.html" class="btn btn-primary btn-lg">
+                                <span class="emoji-hint clickable-emoji">🏠</span>
+                                Kembali ke Love Story
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Key Modal -->
+    <input type="checkbox" id="reset-key-modal" class="modal-toggle" />
+    <label for="reset-key-modal" class="modal cursor-pointer modal-bottom sm:modal-middle">
+        <label class="modal-box relative" for="">
+            <label for="reset-key-modal" class="btn btn-sm btn-circle absolute right-2 top-2">✕</label>
+            <h3 class="font-bold text-2xl mb-4 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+                🔑 Reset Quiz
+            </h3>
+            <p class="py-2 text-gray-600 mb-4">
+                Masukkan kunci reset yang kamu dapat dari <strong class="text-pink-600">Ayang</strong> untuk mengulang quiz! 💕
+            </p>
+            
+            <div class="form-control">
+                <label class="label">
+                    <span class="label-text font-semibold">Kunci Reset</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="reset-key-input" 
+                    placeholder="Masukkan kunci reset..." 
+                    class="input input-bordered input-primary w-full" 
+                />
+                <label class="label">
+                    <span id="reset-key-error" class="label-text-alt text-error hidden"></span>
+                </label>
+            </div>
+            
+            <div class="alert alert-info shadow-lg mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <div class="text-xs">
+                    <p>Kunci reset hanya ada di Ayang. Kalau belum punya, minta ke Ayang dulu ya! 😊</p>
+                </div>
+            </div>
+            
+            <div class="modal-action">
+                <label for="reset-key-modal" class="btn btn-ghost">Batal</label>
+                <button onclick="loveQuiz.handleResetKey()" class="btn btn-primary">
+                    ✨ Reset Quiz
+                </button>
+            </div>
+        </label>
+    </label>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script src="quiz-script.js"></script>
+</body>
+</html>
